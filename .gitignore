@@ -1,0 +1,12 @@
+# Personal save data / runtime files (never commit)
+ranks.dat
+ranks.dat.tmp
+**/ranks.dat
+**/ranks.dat.tmp
+backup-*/
+**/backup-*/
+logs/
+**/logs/
+*.bak
+liblist.gam.orig.bak
+.DS_Store

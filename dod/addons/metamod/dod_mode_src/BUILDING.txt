@@ -1,0 +1,11 @@
+Build (Linux 32-bit), from the folder containing this file:
+  git clone --depth 1 --filter=blob:none --sparse https://github.com/ValveSoftware/halflife.git hlsdk
+  cd hlsdk && git sparse-checkout set engine common dlls pm_shared public cl_dll && cd ..
+  git clone --depth 1 https://github.com/alliedmodders/metamod-hl1.git metamod-src
+  g++ -m32 -shared -fPIC -O2 -fpermissive -fno-exceptions -fno-rtti -DLINUX \
+    -Dstricmp=strcasecmp -Dstrnicmp=strncasecmp -I. \
+    -I<path>/hlsdk/engine -I<path>/hlsdk/common -I<path>/hlsdk/dlls \
+    -I<path>/hlsdk/pm_shared -I<path>/hlsdk/public -I<path>/metamod-src/metamod \
+    dod_mode.cpp engine_api.cpp h_export.cpp -o dod_mode_mm.so
+Install: copy dod_mode_mm.so to dod/addons/metamod/dlls/ and add to plugins.ini:
+  linux  addons/metamod/dlls/dod_mode_mm.so

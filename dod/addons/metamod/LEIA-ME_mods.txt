@@ -1,0 +1,113 @@
+Day of Defeat Classic Ultimate - BOTS + RANKS + MODOS TDM/FFA
+================================================================
+
+ONDE ESTA ISTO
+Instalado na pasta do jogo (Steam):
+  .../SteamLibrary/steamapps/common/Half-Life/dod/
+
+1) BOTS - new_bot v0.3.0 (plugin MetaMod, Linux/Windows, mantido)
+   - Plugin:  dod/new_bot/new_bot_mm.so (+ waypoints .wpt dos mapas)
+   - Waypoints inclusos para todos os mapas originais (anzio, flash,
+     avalanche, donner, charlie, etc.) e centenas de mapas custom.
+   COMO USAR (no jogo, tela de listen server / console ~):
+     Numpad 1 (KP_END) -> menu do bot (adicionar/remover bots)
+     addbot allies rifle 3     (equipe, classe, skill 1-5)
+     addbot axis assault 3
+     addbot rifle              (classe aleatoria de equipe)
+     Classes: rifle, assault, support, sniper, mg, rocket
+     Equipes: allies, axis (1/2)
+     Outros: botmenu, bot_skill 1-5, commander_mode on, help help
+   Lista completa: dod/new_bot/_COMMANDS.txt
+   Dica: crie o servidor (New Game) e aperte a tecla 1 do numpad, ou digite os
+   comandos addbot no console (~). Bots entram sozinhos nas equipes
+   e jogam a partida (o new_bot tambem preenche o servidor).
+
+2) RANKS E NIVEIS - plugin dod_rank (codigo-fonte em
+   dod/addons/metamod/dod_rank_src/)
+   - Plugin:  dod/addons/metamod/dlls/dod_rank_mm.so
+   - 20 niveis: Recruta -> Soldado -> Cabo -> Sargentos -> Tenentes ->
+     Capitao -> Major -> Coronel -> Generais -> Marechal ->
+     Lenda da Guerra (nivel 20). XP por nivel cresce (400, 600, 800...)
+   - Ganha XP: kill +100 | sequencia >=3 kills sem morrer +50 extra
+     por kill | tempo vivo +2/min. Ao subir de nivel: vida cheia.
+   - COMO USAR (no jogo): Numpad 2 (KP_DOWNARROW) ou F9 = seu nivel/XP/K-D
+     Numpad 3 (KP_PGDN) ou F10 = top 10
+     Seu rank tambem aparece no CENTRO DA TELA ao entrar/spawnar e ao subir de nivel.
+     Configuracao: dod/addons/metamod/dod_rank.cfg (automatico a cada mapa)
+     ou no console (~): rank, level, xp, ranks, top, rankhelp
+   - Dados salvos em dod/addons/metamod/ranks.dat (por SteamID;
+     bots por nome BOT:<nome>). PERSISTENCIA REFORCADA (v1.2):
+     salvamento atomico (ranks.dat.tmp + rename, nunca trunca o
+     arquivo), automatico a cada 2s quando algo muda, imediato ao
+     subir de nivel, ao sair um jogador, ao fim do mapa/partida e
+     ao fechar o servidor - incluindo o minuto parcial de tempo
+     jogado. No listen server o jogador e localizado pelo NOME se
+     o SteamID estiver pendente/LAN, e migrado para a ficha
+     STEAM_ quando o auth chega: o XP nao se divide mais entre
+     duas fichas (STEAM_0:... + NAME:...) de uma partida para outra.
+     Apague o arquivo para zerar.
+   - No console do servidor: dod_rank (status/top10),
+     dod_rank_save, dod_rank_reset <all|chave|nome>,
+     dod_rank_setxp <nº jogador> <xp>, dod_rank_addxp <nº> <xp>,
+     dod_rank_killxp <n>, dod_rank_timexp <n>, dod_rank_on/off
+   - Limitacao: headshot nao da bonus (o GoldSrc nao expoe o
+     hitgroup para plugins MetaMod; kills sao atribuidos pelo
+     dmg_inflictor da vitima).
+
+3) MODOS DE JOGO TDM / FFA - plugin dod_mode (fonte em
+   dod/addons/metamod/dod_mode_src/, config dod_mode.cfg)
+   - Plugin: dod/addons/metamod/dlls/dod_mode_mm.so (padrao: TDM)
+   COMO USAR:
+     No jogo (host do listen, numpad): 7 (KP_HOME) = Team
+     Deathmatch, 8 (KP_UPARROW) = Free For All, 9 (KP_PGUP) =
+     Normal, 6 (KP_RIGHTARROW) = placar. Placar: digite dodmode
+     no console (~). No console do servidor: dod_mode_tdm,
+     dod_mode_ffa, dod_mode_normal, dod_mode_score,
+     dod_mode_kills <n>, dod_mode_time <min>, dod_mode_restart.
+     Padrao a cada mapa: linha do modo em dod_mode.cfg.
+   REGRAS:
+   - TDM: Allies x Axis so por kills (bandeiras ignoradas pelo
+     placar), friendly fire DESLIGADO. Time que somar
+     dod_mode_kills (30) vence; sem atingir, vence quem tiver
+     mais kills ao fim de dod_mode_time (15 min).
+   - FFA: cada um por si, friendly fire LIGADO (qualquer kill
+     conta). Vence quem somar 30 kills pessoais, ou liderar ao
+     fim do tempo.
+   - Placar persiste entre rounds/respawns do mapa e zera ao
+     trocar de modo/mapa. Fim de partida: vencedor anunciado no
+     centro da tela e o MESMO mapa reinicia (ranks salvos).
+   - Bots pontuam como jogadores. Limitacao honesta: os bots do
+     new_bot continuam jogando os objetivos (vao as bandeiras) e
+     no FFA eles miram nos inimigos do time deles - o placar e
+     individual, mas o comportamento dos bots e o do DOD normal.
+     Classes/spawn continuam os do menu do jogo (Allies/Axis).
+
+COMO FUNCIONA A INSTALACAO
+- liblist.gam: gamedll_linux agora aponta para o MetaMod
+  (addons/metamod/dlls/metamod.so). Original salvo em liblist.gam.orig.bak
+- dod/addons/metamod/plugins.ini carrega os tres plugins
+  (new_bot, dod_rank, dod_mode).
+- dod/userconfig.cfg (carregado sozinho pelo jogo) tem as teclas:
+  numpad: 1=menu de bots, 2=rank, 3=ranks, 6=placar do modo,
+  7=TDM, 8=FFA, 9=NORMAL
+
+DESINSTALAR / REVERTER
+1. Copie liblist.gam.orig.bak por cima de liblist.gam, OU
+2. apague as pastas dod/addons/, dod/new_bot/, dod/userconfig.cfg
+   e restaure a linha gamedll_linux "dlls/dod.so" no liblist.gam.
+   (Se o Steam validar/atualizar o jogo, o liblist.gam e restaurado
+   e tire as pastas acima se quiser reinstalar.)
+
+LIMITACOES CONHECIDAS (honesto)
+- O plugin de ironsight (mirar com MOUSE2) foi REMOVIDO desta
+  instalacao a pedido; o botao direito voltou ao ataque
+  alternativo nativo (coronhada / miras escopadas). Copia de
+  seguranca em dod/addons/metamod/backup-removed-ads-20261211/.
+- Em mapas sem arquivo .wpt em dod/new_bot/waypoints/, os bots nao
+  sabem andar (adicione waypoints ou use mapa com waypoint).
+
+CREDITOS / FONTES
+- new_bot v0.3.0 por Martee (dayofdefeat.home.blog / sturmbot.org)
+- MetaMod 1.21.1-am (amxmodx.org)
+- dod_rank: plugin proprio (MetaMod), fonte em dod/addons/metamod/dod_rank_src/
+- dod_mode: plugin proprio (MetaMod), fonte em dod/addons/metamod/dod_mode_src/

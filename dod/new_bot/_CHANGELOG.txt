@@ -1,0 +1,363 @@
+Version 0.3.0 == 17-08-2026
+===========================
+Using the voice command Squad, stick together! Will cause the nearest bot on your team to start following you
+They won't follow you directly, but will move to waypoints nearby.
+Useful for dragging bots to 2 man capture flags.
+When a flag is captured that a bot was heading to, they will re-evaluate their goal
+Bots will no longer throw grenades when really close
+Bots will no longer override queued goals, so if they chain together hunts or sneaks they will remember their first target
+Can now connect obstruction waypoints to other obstruction waypoints, which allows using the inverted state of the connected obstruction. Useful for checking for broken floors/bridges, see dod_bleakhill2 for example
+target_players now defaults to -1 (off) so a setting of 0 correctly removes all bots
+Added bot_skill show {on/off} - IF ON bots will add their skill level to their name
+Added bot_skill show {front/back} - Specifies if the bot should add skill level to front or back of their name Default: front
+Added bot_skill {up/down}
+Added bot_skill scaling {on/off}
+Added bot_skill min {1-5}
+Added bot_skill max {1-5}
+bot_skill now defaults to -1, while bot_skill is -1 bots with no assigned skill will randomly pick a skill between bot_skill min and bot_skill max
+Otherwise all bots will use bot_skill value
+Added gameplay extra_zoom {on/off} - If ON allows snipers to use console command 'zoom' to increase their scope level. I recommend binding 'zoom' to your mouse or keyboard for quick use, Default: off
+Fixed a bug where if a bot ran out of ammo at a break waypoint they would get stuck
+Added balance {allies/axis} {class} {0-100} - Controls the ratio of classes that random bots will use
+Added balance reset - Will reset balance values to their default
+Added bot_skill name {us/ger/brit} {1-5} {name} - Changes the rank display name for the specified team/rank, maximum of 16 characters
+Added us/ger/brit_ranks.txt files, used to assign the rank names for the 5 different skill levels per team
+Added nb_password {password} - Allows one player to enter the password and become the new_bot admin, gaining access to the add/remove bots menu
+nb_password {password} must be added to your new_bot.cfg in order for the server to accept a password
+Added values to waypoints, currently only used with guard/sniper waypoints, when a bot sees or kill an enemy while guarding at a waypoint, the value will increase, all values will drop over time
+Bots will use these values to select which guard/sniper points to use and hopefully make them pick more valuable/useful ones more frequently
+Added important flag to waypoints, when applied to guard/sniper waypoints increases the chance that bots will use them
+Added balance random {on/off} - If ON bots will use the new_bot random class selection system, if OFF bots will just select the in-game random class Default: ON
+Made some changes to the botmenu to control bot_skill commands
+Added text output to player hud for most menu actions
+
+Waypoints
+=========
+New:
+dod_allendorf_v2
+dod_allendorf2_b2
+dod_allendorf2_snow
+dod_allendorf2_hold_b2
+dod_alleys
+dod_angriff2_b1
+dod_anzio_r1
+dod_anzio2_b1
+dod_apartments
+dod_aucunnom
+dod_aztec
+dod_bastogne2_b1
+dod_beach
+dod_beachday2_b1
+dod_beachday_b2
+dod_bern
+dod_bern_b1
+dod_belgium4_b1
+dod_bizerte
+dod_bleakhill2
+dod_bleakhill3_b1
+dod_bombed
+dod_boulevard_b3
+dod_breakout_b6
+dod_breslau
+dod_brucke_b1
+dod_calais2_b1
+dod_cold_b2
+dod_krosno
+
+Updated:
+dod_1939
+dod_a32_b1
+dod_anzio
+dod_autumn_b1
+dod_avalanche
+dod_chambers
+dod_donner
+dod_falaise
+dod_kalt - Added connected obstructions to crate jump paths
+dod_sturm
+dod_zafod
+dod_zalec
+
+
+Version 0.2.2 == 13-07-2026
+===========================
+Updated the way bots pick routes to flags to try make them more random
+Bots will remember where they were going when they get distracted by various behaviours E.G. hunting and continue there after they are finished
+Added bot_sneak_percent {0-100} - The chance a bot will enter sneak mode on spawn. When a bot is sneaking it will use crouch guard points along it's route Default: 25
+Bots can now look for nearby breakables and either use their bazooka or bomb on them, will help with bots running past things they should be breaking
+Bots will no longer walk around in circles while they try find a new goal
+Bots can not open func_door and func_door_rotating at a button waypoint, useful for opening windows at guard points like in the church tower on dod_belgium
+Fixed an issue with bots not knowing how much ammo they have left both in their clip and in reserves
+Added waypoint move {up/down} - Will move the nearest waypoint up or down, useful for ladders
+Can now create two way paths by selecting the start waypoint with pathwaypoint create1 twice. Each time you select the same starting waypoint it will switch between one way and two way creation
+Added waypoint align - Displays the alignment menu
+Can be used to align waypoints to each other along the X or Y axis
+Can also be used to align waypoints to the X and Y position of flags
+Added pathwaypoint twoway - Toggles two way/one way creation of paths
+Added waypoint createmenu - Displays the waypoint creation menu
+Bots will now avoid going into prone if they would lose sight of their target, should stop bots with MGs from going in and out prone over and over again
+Bots have a chance tied to bot_sneak_percent, when losing sight of their target to go hide at a nearby crouched guard point, to try ambush them
+Added search - Outputs nearby entities to the console
+Added search hurt - Draws the bounding box of nearby trigger_hurt
+Added search caparea - Draws the bounding box of nearby capture area
+Added waypoint rotate - Duplicates all waypoints and rotates them 180 degrees around player location, useful for symmetrical maps
+Added waypoint mirror {x/y} - Duplicates and mirrors all waypoints along the X or Y axis around the player location, useful for symmetrical maps
+Added waypoint deletebounds - Deletes any waypoint that is outside of the map, useful if loading waypoints for a version of a map that has slight differences, like a _b1/_b2
+Added flagmenu - Displays a menu to assist with setting up flag waypoints
+Added connectmenu - Displays a menu to assist with connecting waypoints to flags
+Bots can now use a flag priority system to pick which flags to capture. Controlled through flagmenu
+Priority 1 will be targetted first
+Priority 2 if no viable priority 1 available
+Priority 3 if no viable priority 2 available
+Priority 4 if no viable priority 3 available
+Priority 5 if no viable priority 4 available
+The bots have a random chance tied to flag_priority_percent to ignore this system and just pick a random flag instead.
+Also if a bot chooses try defend a flag because of flag_defend_percent they will also ignore the priority system
+If no priority specified in the waypoint file all flags will default to priority 1
+Means bots should re-capture their first flag/important flags faster
+Fixed a bug that meant the waypoint compass would not display when loading a new map
+Made some optimizations to the shoot breakable code
+Bots will now ignore weapon range limits while stood at guard points
+Finally figured out how to set the timer correctly, so gameplay timer {1-60} now correctly displays the changed time
+Added target players menu inside the botmenu to quickly change team balancing and target player values
+Increased the random aim distance when bots are using grenade waypoints to make the grenades land more randomly
+
+WAYPOINTS
+=========
+New:
+bam_oldwest
+dod_3trenches_b2
+dod_a32_b1
+dod_achen_b1
+dod_aleutian
+dod_arena4
+dod_arena7_v1
+dod_autumn_b1
+dod_aventure_rats
+dod_babyblue2
+dod_back_black
+dod_basement_rats
+dod_beersel
+dod_belford_b2
+dod_belgium
+dod_black
+dod_block_b1
+dod_blue_afk
+dod_bluelg
+dod_booger
+dod_chambers
+dod_concert
+dod_elite_pro
+dod_firehouse
+dod_flycraft_a1
+dod_foodlion
+dod_green
+dod_lil_trooper
+dod_lime_mine
+dod_mclane
+dod_mm_world
+dod_orange
+dod_orange_arch
+dod_orange_bridge2
+dod_orange_canyon
+dod_orange_construction
+dod_orange_snow2
+dod_orange_tex
+dod_orange_tunnels
+dod_orange_tunnels2
+dod_rage
+dod_rapidfire
+dod_rats4
+dod_rats_garden
+dod_scout2
+dod_silver
+dod_sketchy_afk
+dod_sketchy2
+dod_sketchy_yard3
+dod_tangerine_tower
+dod_white
+dod_zafod
+
+Updated:
+Added flag priorities to all existing new_bot waypoints
+
+Version 0.2.1 == 01-06-2026
+===========================
+Bots will no longer try shoot through certain objects, like the func_button tanks on dod_1939
+Bots can now properly use stamina to sprint
+Added bot_sprint_percent {0-100} - The percent chance that a bot will sprint towards a sprint waypoint, allows more randomized sprint behaviour Default: 80
+Added bot_stamina {on/off} - Controls whether bots will use stamina to sprint, if OFF bots can sprint forever Default: on
+Added skill_scaling {on/off} - If ON bots will check their kills/deaths and adjust their skill level accordingly Default: off
+Changed strafe waypoint colour to make them easier to see
+Added commander_mode {on/off} - If ON players can tell bots where to go
+Added commander - Picks a bot on your team and tells them to head to and guard a nearby waypoint
+Added commander {bot_name} - Tells the bot with the same name to head to and guard a nearby waypoint
+Added commander {sniper/mg} - Tells a sniper or MG bot to head to and guard a nearby waypoint
+Added stay to commander - Tells the bot to stay at the order point forever, can be added to the end of any of the commander commands
+Added cancel to commander - Cancels any stay order given to the selected bot
+If waypoint deleteaim is used on a guard/sniper waypoint the bot will just randomly look around instead, useful if you have a place you want a bot to camp but no a specific direction you want them to face
+Updated voice command functions, see _VOICE.txt for info
+Added a slight delay to bot voice commands so that they don't reply too quickly
+Bots now search for grenades and shout if they see one
+Bots now search for un-capped flags nearby and try capture them. So bots should no longer run past flags that need capturing on their way to other goals
+Added bot_reset_objects {on/off} - If ON bots will look for objects on the floor nearby that they can reset, such as the documents from dod_jagd, then will try touch them to reset them
+Added debug delete - Will delete a nearby func_illusionary, useful for removing visual clutter while waypointing, restart map to restore deleted entities
+Bots now have a chance to try defend a recently captured flag by heading to a nearby guard point, controlled by flag_defend_percent
+Added bot_hunt_percent {0-100} - The percent chance the bot will try to hunt down an enemy they recently lost sight of by heading to where they last saw them
+Bots can try hunting down enemies that they hear use a voice command, controlled by bot_hunt_percent
+
+WAYPOINTS
+=========
+New:
+dod_1939
+dod_adrenalin4
+dod_abend_b2
+dod_adrenalin_b3
+dod_advance
+dod_ambushcombat
+dod_anduze
+dod_anno1941_b1
+dod_aquaduct
+dod_ardennes
+dod_arena_winter
+dod_auw_b2
+dod_bastogne
+dod_bayeux_b1
+dod_bierville_b5
+
+Updated:
+dod_anzio
+dod_caen
+dod_donner
+dod_escape
+dod_switch - Thanks to Carsten for the feedback!
+
+Version 0.2.0 == 06-05-2026
+===========================
+Bots will now shout I need backup when they have been waiting at a multiman flag capture point for a while
+Bots can respond to other bots shouting for backup and move to their position
+Bots will wait a few seconds after using a grenade waypoint to help them not blow themselves up
+Updated the aiming system to have different accuracy based on bot skill
+Bots with max skill (1) will also try to aim at the head
+Bots with min skill (5) will probably miss
+Added 'waypoint info count' command which gives you info on the number of waypoints in a map. useful for quickly checking if it's worth adding more guard/sniper/grenade waypoints
+Waypoints load slightly faster on maps without snow, hopefully means you won't see the slight freeze while the game loads the waypoints on most maps
+Added a check to delay loading waypoints on snow maps as for some reason snow maps are more likely to crash the client and this seems to help somehow?
+Added grenade_wpt_percent {0-100} that controls the chance a bot with a grenade will try head to a grenade waypoint
+Added waypoint distance {100-600} - Controls the distance that waypoints will render from. Useful in areas with lots of waypoints so you can lower the amount rendering at once
+debug goal now shows the type of goal the bot is heading to
+debug bot will say the type of waypoint it is heading
+Bots will check if a mortar is ready to be used before heading to it
+Added bot_mortar_percent {0-100} - The chance a bot will try head to an active mortar waypoint
+Added bot_break_percent {0-100} - The chance a rocket bot will try head to a break waypoint
+Bots with rocket launchers will now come to your position and try destroy breakables when you shout to use the bazooka
+Guard/Sniper/Grenade waypoints can now be connected to obstruction waypoints, if the obstruction is clear bots will not guard here. Stops bots trying to use guard points where the floor has been blown up
+Added light_on and light_off waypoint types, bots will turn on their lights at light_on waypoints and turn them off at light_off waypoints
+Added bot_light_percent {0-100} - The chance a bot will turn on it's light at a light_on waypoint
+Adjusted bot shoot delay times to be faster
+Increased the speed that the bots can turn to help them aim faster
+Added keep_free_slots {0-4} - The amount of slots to keep free on a server, will kick bots to make room for real players
+Added balance teams {on/off} - If on will remove bots to make the teams even
+Reworked the join team/class code to fix some bugs
+Reworked the dod_object code to help bots find bomb targets and flags
+Reworked the bot stuck code
+Reworked the bot aiming code, should be more accurate over long distances
+Bots passing through guard/sniper waypoints will take a quick look at the aim direction to see if there are any enemies
+When bots are trying to capture an area flag, enemy bots will have a chance to go to their location to try stop them, they will shout Go go go! If they are trying to stop the capture. flag_defend_percent controls the chance
+Moved the project over to CMake so that it has cross-platform support which means there is now a new_bot_mm.so available for linux users!
+Added help gameplay - Outputs help info for game changing commands
+Added gameplay timer {1-60} - Sets the round timer to the desired amount of minutes, for example can be put inside dod_glider_bot.cfg to override the round time
+Added waypoint auto - Automatically adds paths to and from the nearest waypoint, not recommended but there if anyone wants to use it
+Added pathwaypoint clear - Removes all paths to and from the nearest waypoint, useful if waypoint auto makes a mess
+Added radius guard - Sets the distance a bot is willing to travel to a guard waypoint Default: 4000
+Added gameplay random_spawns {10-60} - The time in seconds to wait before moving spawn points to the position of random waypoints, fun for gun game, -1 is OFF, Default: -1
+Added target_players {0-32} - The desired amount of active players in the server, will add/remove bots to try reach this number 0 is OFF, Default: 0
+Bots will avoid going prone while in water
+Bots with rockets can now shoot at breakables further away
+Bots with rockets will now aim higher to improve their accuracy
+Bots with rockets will prioritize shooting breakables over shooting at enemies
+Bots will now only throw one grenade at a grenade waypoint
+
+WAYPOINTS
+==========
+10-05-2026
+New:
+dod_zalec
+
+04-05-2026
+New:
+dod_switch
+dod_vicenza
+
+03-05-2026
+Updated:
+dod_sturm - Added more strafe/grenade waypoints
+
+02-05-2026
+New:
+dod_sturm
+
+27-04-2026
+Updated:
+dod_chemille - Added more strafe/grenade waypoints
+
+25-04-2026
+Updated:
+dod_caen - Added more strafe/grenade waypoints and one way routes
+
+20-04-2026
+New:
+dod_saints
+
+Updated:
+dod_anzio - Added more strafe waypoints and added one way routes
+dod_avalanche - Added more guard points and strafe waypoints
+
+19-04-2026
+New:
+dod_northbound
+
+16-04-2026
+New:
+dod_merderet
+
+12-04-2026
+New:
+dod_kraftstoff
+
+08-04-2026
+New:
+dod_glider
+dod_kalt
+
+04-04-2026
+Updated:
+dod_anzio - Added light waypoints
+dod_caen - Added light waypoints
+dod_charlie - Added light waypoints
+dod_chemille - Added light waypoints
+dod_donner - Added light and strafe waypoints
+
+New:
+dod_falaise
+
+03-04-2026
+Updated:
+dod_flugplatz - Added grenade waypoints
+
+New:
+dod_forest
+
+01-04-2026
+Updated:
+dod_anzio - Added more grenade waypoints
+dod_avalanche - Added more grenade waypoints
+dod_caen - Added more grenade waypoints
+dod_charlie - Added more grenade waypoints
+dod_chemille - Added more grenade waypoints
+dod_donner - Added more grenade waypoints
+dod_escape - Added more grenade waypoints
+dod_flash - Added more grenade waypoints
+
+New:
+dod_flugplatz
