@@ -28,7 +28,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
+#if defined(WIN32) || defined(_WIN32)
+#include <io.h>				// _commit(), _fileno()
+#else
 #include <unistd.h>			// fsync()
+#endif
 
 extern enginefuncs_t g_engfuncs;
 extern globalvars_t *gpGlobals;
@@ -368,7 +372,11 @@ static void SaveDBInternal(int verbose)
 			g_db[i].deaths, g_db[i].bestStreak, g_db[i].playtime);
 	}
 	fflush(f);
+#if defined(WIN32) || defined(_WIN32)
+	_commit(_fileno(f));
+#else
 	fsync(fileno(f));
+#endif
 	fclose(f);
 	if (rename(tmp, path) != 0) {
 		RankLog("ERROR: cannot rename %s -> %s", tmp, path);
